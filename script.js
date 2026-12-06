@@ -11,7 +11,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
 
 // animated molecular network (atoms + bonds, mouse-reactive)
-const c=document.getElementById('mol'),x=c.getContext('2d');
+const c=document.getElementById('mol');if(c){const x=c.getContext('2d');
 let W,H,atoms=[],mouse={x:-999,y:-999};
 const cols=['#5eead4','#818cf8','#e8ecf5','#f472b6'];
 function size(){const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
@@ -41,3 +41,4 @@ function frame(){
  requestAnimationFrame(frame)
 }
 if(!matchMedia("(prefers-reduced-motion:reduce)").matches)frame();
+}
